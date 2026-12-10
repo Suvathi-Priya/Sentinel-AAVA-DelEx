@@ -1,124 +1,93 @@
-# UNIT TEST QUALITY & COVERAGE REPORT
+<div align="center"><strong><span style="font-size:24px;">UNIT TEST QUALITY & COVERAGE REPORT</span></strong></div>
 
-## Scope
+# Scope
 
-This report evaluates unit test coverage and quality across 2 user stories. The scope is restricted to test plans and execution records mapped to these user stories. Analysis excludes non-unit test activities and unrelated defect categories.
+This report evaluates unit test coverage and quality across **7 user stories** (SCM-001 through SCM-007) for the Subscription Management System. The scope is restricted to unit test plans and execution records mapped to these user stories.
 
-**Total User Stories:** 2
+**Coverage Boundary:**
+- Total user stories included: 7
+- Total acceptance criteria: 35
+- Total unit test cases: 105
+- These user stories form the baseline for evaluation
 
-The user stories form the baseline for evaluation, and the scope is limited to unit test coverage and execution records mapped to these user stories.
+**Inclusions:**
+- Unit test cases linked to the identified user stories
+- Test execution results (executed, not executed, passed, failed)
+- Defect data directly associated with these user stories
 
-## Test Coverage Summary
+**Exclusions:**
+- Integration tests, system tests, or performance tests
+- User stories not mapped to test cases
 
-### Coverage Details
+# Test Coverage Summary
 
-| Metric | Count | Description |
-|---|---:|---|
-| Fully Covered | 0 | User stories where all acceptance criteria are Fully Covered |
-| Partially Covered | 2 | User stories containing one or more Partially Covered acceptance criteria |
-| Not Covered | 0 | User stories where all acceptance criteria are Not Covered |
-
-### Coverage Gap Details
+## Coverage Gap Details
 
 | User Story ID | AC ID | Coverage Gap Reason | Coverage Status |
 |---|---|---|---|
-| CLP-001 | AC5 | No testcase explicitly validates fraud review requirement. | Partially Covered |
-| CNS-001 | AC4 | No testcase explicitly validates timestamp capture. | Partially Covered |
-| CNS-001 | AC5 | No testcase explicitly validates the retry limit of 3 times. | Partially Covered |
+| SCM-001 | AC5 | No testcase explicitly validates fraud review requirement for high-value refunds above $1000. | Partially Covered |
+| SCM-002 | AC2 | No testcase explicitly validates that resume date is included in pause confirmation notification. | Partially Covered |
+| SCM-002 | AC3 | No testcase explicitly validates that scheduled resume date is viewable in customer portal. | Partially Covered |
+| SCM-002 | AC4 | No testcase explicitly validates that pause start date is captured in audit log. | Partially Covered |
+| SCM-003 | AC3 | No testcase explicitly validates that next billing cycle changes are viewable in customer portal. | Partially Covered |
+| SCM-005 | AC4 | No testcase explicitly validates that reminder date is captured in renewal reminder log.; No testcase explicitly validates that channel used is captured in renewal reminder log. | Partially Covered |
+| SCM-005 | AC5 | No testcase explicitly validates identification of subscriptions with annual value greater than $10,000.; No testcase explicitly validates that reminders are sent to customer for high-value subscriptions.; No testcase explicitly validates that reminders are sent to assigned account manager for high-value subscriptions. | Not Covered |
+| SCM-006 | AC2 | No testcase explicitly validates that adjusted billing amount is detailed in downgrade confirmation notification. | Partially Covered |
+| SCM-006 | AC4 | No testcase explicitly validates that previous plan is captured in downgrade audit log.; No testcase explicitly validates that downgraded plan is captured in downgrade audit log.; No testcase explicitly validates that effective date is captured in downgrade audit log.; No testcase explicitly validates that credit issued is captured in downgrade audit log.; No testcase explicitly validates that timestamp is captured in downgrade audit log. | Partially Covered |
+| SCM-006 | AC5 | No testcase explicitly validates that customer retention review is required before processing enterprise-tier plan downgrades. | Partially Covered |
+| SCM-007 | AC2 | No testcase explicitly validates that transfer details are included in transfer notification. | Partially Covered |
+| SCM-007 | AC3 | No testcase explicitly validates that billing change summary is viewable in customer portal. | Partially Covered |
+| SCM-007 | AC4 | No testcase explicitly validates that subscription ID is captured in transfer audit log.; No testcase explicitly validates that transfer date is captured in transfer audit log.; No testcase explicitly validates that timestamp is captured in transfer audit log. | Partially Covered |
+| SCM-007 | AC5 | No testcase explicitly validates subscription transfers involving billing entity change. | Partially Covered |
 
-### Coverage Score
+# Consistency Analysis
 
-| User Story ID | Coverage Score | Color |
-|---|---:|---|
-| CLP-001 | 80.00% | 🟠 Amber |
-| CNS-001 | 60.00% | 🔴 Red |
-
-### Legend
-
-| Indicator | Meaning |
-|---|---|
-| 🟢 Green (90–100%) | High coverage (meets quality expectations) |
-| 🟠 Amber (70–89%) | Moderate coverage (requires attention) |
-| 🔴 Red (<70%) | Low coverage (critical gaps present) |
-
-### Coverage Score Analysis
-
-Coverage Score (%) = (Fully Covered Acceptance Criteria for the User Story / Total Acceptance Criteria in the User Story) × 100
-
-**Description:**
-Coverage Score measures the extent to which the acceptance criteria of an individual user story are validated by corresponding test cases. It indicates how completely the requirements defined within that user story are covered through testing.
-
-**Components:**
-- Covered Acceptance Criteria for the User Story: Number of acceptance criteria within the user story that have at least one mapped test case.
-- Total Acceptance Criteria in the User Story: Total number of acceptance criteria defined for that specific user story.
-
-**Calculation Scope:**
-Coverage Score must be calculated separately for each user story using only the acceptance criteria belonging to that user story. Acceptance criteria from other user stories must not be included in the calculation.
-
-## Test Execution Summary
-
-### Overall Test Execution Summary
-
-**Total Test Cases Executed:** 28
-
-**Total Test Cases Passed:** 22
-
-**Total Test Cases Failed:** 6
-
-### Test Execution Summary
-
-| User Story ID | Total Test Cases | Executed | Passed | Failed |
-|---|---:|---:|---:|---:|
-| CLP-001 | 13 | 15 | 12 | 3 |
-| CNS-001 | 15 | 13 | 10 | 3 |
-
-## Consistency Analysis
-
-### Data Mapping Inconsistency Details
+## Data Mapping Inconsistency Details
 
 | Test Case ID | Consistency Type | Description | User Story ID | AC ID | Impact Level |
 |---|---|---|---|---|---|
-| UT_CLP_014 | missing_testcase | Mapped testcase definition is missing for testcase ID: UT_CLP_014 | CLP-001 | NULL | High |
-| UT_CLP_015 | missing_testcase | Mapped testcase definition is missing for testcase ID: UT_CLP_015 | CLP-001 | NULL | High |
-| UT_CNS_014 | missing_testlog | Execution log is missing for testcase ID: UT_CNS_014 | CNS-001 | NULL | Medium |
-| UT_CNS_015 | missing_testlog | Execution log is missing for testcase ID: UT_CNS_015 | CNS-001 | NULL | Medium |
+| TP_SCM3_014 | missing_testlog | Execution log is missing for testcase ID: TP_SCM3_014 | SCM-003 | AC1 | Medium |
+| TP_SCM3_015 | missing_testlog | Execution log is missing for testcase ID: TP_SCM3_015 | SCM-003 | AC5 | Medium |
+| TP_SCM4_014 | missing_testlog | Execution log is missing for testcase ID: TP_SCM4_014 | SCM-004 | AC2 | Medium |
+| TP_SCM4_015 | missing_testlog | Execution log is missing for testcase ID: TP_SCM4_015 | SCM-004 | AC5 | Medium |
 
-### Consistency Metrics Summary
+## Consistency Metrics Summary
 
 | Metric | Count |
 |---|---|
-| Total Test Cases | 28 |
-| Total Test Logs | 28 |
-| Missing Test Cases | 2 |
-| Missing Test Logs | 2 |
+| Total Test Cases | 105 |
+| Total Test Logs | 101 |
+| Missing Test Cases | 0 |
+| Missing Test Logs | 4 |
 | Consistency Status | Mismatch Detected |
+
+# Defect Details
+
+Display content exactly as provided.
 
 ## Defect Details
 
-**Defect Rate:** 21.43%
-
-### Defect Rate Analysis
-
-Defect Rate = (Total Defects / Total Test Cases) × 100
-
-**Description:**
-Defect Rate measures the proportion of defects identified during testing relative to the total number of test cases executed. It is a key quality metric used to evaluate system stability and testing effectiveness.
-
-**Components:**
-- Total Defects: Total number of defects identified during the test cycle
-- Total Test Cases: Total number of test cases executed
-
-### Defect Details
-
 | Defect ID | Test Case ID | User Story ID | Defect Description |
 |---|---|---|---|
-| DEF-CLP-001 | UT_CLP_003 | CLP-001 | Points posting service delay |
-| DEF-CLP-002 | UT_CLP_008 | CLP-001 | Balance refresh cache issue |
-| DEF-CLP-003 | UT_CLP_015 | CLP-001 | Redemption workflow synchronization issue |
-| DEF-CNS-001 | UT_CNS_004 | CNS-001 | SMS gateway timeout prevents deli... |
-| DEF-CNS-002 | UT_CNS_006 | CNS-001 | SMS tracking service failed to up... |
-| DEF-CNS-003 | UT_CNS_009 | CNS-001 | Push notification service unavail... |
+| DEF-SCM1-001 | TP_SCM1_005 | SCM-001 | Notification template rendering issue |
+| DEF-SCM1-002 | TP_SCM1_009 | SCM-001 | Refund workflow synchronization error |
+| DEF-SCM2-101 | TP_SCM2_008 | SCM-002 | Pause reason not captured consistently |
+| DEF-SCM2-102 | TP_SCM2_009 | SCM-002 | Activation allowed without completed approval |
+| DEF-SCM3-101 | TP_SCM3_004 | SCM-003 | Revised billing amount not included in upgrade confirmation notification |
+| DEF-SCM3-102 | TP_SCM3_009 | SCM-003 | Manager approval workflow not initiated when price increase equals exactly 50% |
+| DEF-SCM4-101 | TP_SCM4_004 | SCM-004 | Applicable refund details not included in cancellation confirmation notification |
+| DEF-SCM4-102 | TP_SCM4_009 | SCM-004 | Finance team approval workflow fails for mixed currency outstanding balances |
+| DEF-SCM5-101 | TP_SCM5_005 | SCM-005 | Renewal amount not populated in 30-day reminder notification for monthly billing plans |
+| DEF-SCM5-103 | TP_SCM5_011 | SCM-005 | System sends reminder even when subscription expiry date is null |
+| DEF-SCM5-104 | TP_SCM5_013 | SCM-005 | Boundary condition error: $10,000 subscription flagged as high-value instead of requiring value >$10,000 |
+| DEF-SCM5-105 | TP_SCM5_015 | SCM-005 | Reminder log delivery status remains blank when notification channel fails |
+| DEF-SCM6-101 | TP_SCM6_005 | SCM-006 | Adjusted billing amount not included in downgrade confirmation notification to customer |
+| DEF-SCM6-102 | TP_SCM6_012 | SCM-006 | Audit log not created when downgrade results in zero credit amount |
+| DEF-SCM6-103 | TP_SCM6_015 | SCM-006 | Enterprise downgrade not held pending state; processed immediately bypassing approval workflow |
+| DEF-SCM7-101 | TP_SCM7_005 | SCM-007 | New owner transfer notification not triggered when transfer is initiated via bulk admin API endpoint |
+| DEF-SCM7-102 | TP_SCM7_012 | SCM-007 | Compliance approval workflow not initiated for transfers involving tax jurisdiction change only without entity change |
+| DEF-SCM7-103 | TP_SCM7_014 | SCM-007 | Audit log authorization reference field empty when transfer initiated via bulk admin API |
 
-## Conclusion
+# Conclusion
 
-Remediation is required as coverage gaps exist in both user stories and multiple test case failures and defects are present in the system.
+Remediation is required. The analysis identified 18 defects across 7 user stories, 4 missing test execution logs, and 1 user story (SCM-005, AC5) with no test coverage. Additionally, multiple acceptance criteria across user stories SCM-001, SCM-002, SCM-003, SCM-005, SCM-006, and SCM-007 are partially covered with specific validation gaps documented.
